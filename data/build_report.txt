@@ -1,0 +1,8 @@
+source: ESDB commit f7f278cd811efadb2439be5e514b7eacfe099444
+accepted words (size<=70, a-z): 130865
+anagram classes with >=2 members (len 4-8): 6542
+puzzles: 5274
+by difficulty: {'easy': 2070, 'medium': 2360, 'hard': 844}
+by length: {4: 806, 5: 1197, 6: 1277, 7: 1277, 8: 717}
+output size: 351781 bytes
+params: len 4-8, puzzle size<=40, answer size<=70, fair answer size<=50

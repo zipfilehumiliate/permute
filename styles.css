@@ -1,0 +1,296 @@
+/* Permute — mobile-first, responsive, works down to 320px, no horizontal scroll.
+   Colours are CSS variables with a dark variant under prefers-color-scheme. */
+
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #5c6270;
+  --accent: #2d6cdf;
+  --accent-contrast: #ffffff;
+  --accent-hover: #2456c0;
+  --tile-bg: #e4e8f0;
+  --tile-text: #16181d;
+  --border: #cfd4de;
+  --danger: #b23a2e;
+  --good: #2f7d3a;
+  --focus: #3b82f6;
+  --shadow: 0 2px 10px rgba(20, 30, 60, 0.08);
+  --radius: 12px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10131a;
+    --surface: #1b1f2a;
+    --text: #e9ecf2;
+    --muted: #9aa2b1;
+    --accent: #5b9bff;
+    --accent-contrast: #0b0d12;
+    --accent-hover: #6ea6ff;
+    --tile-bg: #2a3140;
+    --tile-text: #e9ecf2;
+    --border: #333a49;
+    --danger: #ff7a6b;
+    --good: #74d386;
+    --focus: #7ab0ff;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep everything inside the viewport — no horizontal scrolling. */
+html {
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* ---- generic ---- */
+h1.title,
+h2.title {
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.rules {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+
+.best,
+.best-msg {
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+/* ---- buttons ---- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.1rem;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 0.5rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover {
+  background: var(--tile-bg);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- playing screen ---- */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.hud .score {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.board {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 4vw, 28px);
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  height: 2.9rem;
+  padding: 0 0.5rem;
+  background: var(--tile-bg);
+  color: var(--tile-text);
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* timer */
+.timer {
+  margin: 0.5rem 0 1rem;
+}
+.timer-bar {
+  height: 10px;
+  background: var(--tile-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  /* width is set every frame from the clock; no CSS transition so it never lags */
+}
+.timer-text {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* answer form */
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.answer-input {
+  flex: 1 1 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-transform: uppercase;
+}
+.answer .btn {
+  flex: 1 1 auto;
+  margin-top: 0;
+}
+
+/* friendly, non-blaming feedback */
+.feedback {
+  min-height: 1.4em;
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---- result screen ---- */
+.result-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+.result-detail {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+.answers-label {
+  color: var(--muted);
+}
+.answer-chip {
+  background: var(--tile-bg);
+  color: var(--tile-text);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* ---- game over ---- */
+.final-score {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+.best-msg {
+  margin-bottom: 1rem;
+}
+
+/* ---- error ---- */
+.error {
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---- keyboard focus (visible for all controls) ---- */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* respect reduced-motion: no animation or transition */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
