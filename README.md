@@ -7,7 +7,6 @@ into a different real word. Static site, hosted on GitHub Pages.
 
 ## Layout
 
-- `QWEN_INSTRUCTIONS.md` – staged build spec for the coding agent
 - `data/puzzles.json` – generated puzzle data (do not edit by hand)
 - `tools/build_dictionary.py` – generates the data (see below)
 - `src/`, `tests/`, `index.html`, `styles.css` – the game (built from the spec)
